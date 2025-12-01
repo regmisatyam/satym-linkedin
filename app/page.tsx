@@ -15,7 +15,7 @@ export default function Home() {
       <LinkedInNav />
       
       {/* Main Content Area */}
-      <main className="max-w-[1128px] mx-auto px-4 py-6">
+      <main className="max-w-[1128px] mx-auto px-4 py-6 pb-20 md:pb-6">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_316px] gap-6">
           {/* Left Column - Main Content */}
           <div>

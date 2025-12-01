@@ -185,7 +185,7 @@ export default function ProjectsPage() {
     <div className="min-h-screen bg-[#f3f2ef]">
       <LinkedInNav />
       
-      <main className="max-w-[1128px] mx-auto px-4 py-6">
+      <main className="max-w-[1128px] mx-auto px-4 py-6 pb-20 md:pb-6">
         {/* Header */}
         <div className="bg-white rounded-lg border border-gray-300 p-8 mb-6">
           <h1 className="text-4xl font-bold text-gray-900 mb-3">My Projects</h1>
