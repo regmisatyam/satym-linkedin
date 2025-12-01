@@ -3,12 +3,12 @@ export default function ProfileCard() {
     <div className="bg-white rounded-lg border border-gray-300 overflow-hidden mb-2">
       {/* Cover Photo */}
       <div className="relative">
-        <div className="h-[200px] bg-gradient-to-br from-slate-400 to-slate-500"></div>
+        <div className="h-[200px] bg-linear-to-br from-slate-400 to-slate-500"></div>
         
         {/* Profile Picture - Overlapping */}
         <div className="absolute -bottom-16 left-6">
           <div className="w-[152px] h-[152px] rounded-full border-4 border-white bg-white overflow-hidden">
-            <div className="w-full h-full bg-gradient-to-br from-blue-200 to-blue-400 flex items-center justify-center text-5xl">
+            <div className="w-full h-full bg-linear-to-br from-blue-200 to-blue-400 flex items-center justify-center text-5xl">
               👨‍💻
             </div>
           </div>

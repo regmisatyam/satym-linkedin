@@ -1,8 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 export default function LinkedInNav() {
+  const [showNotifications, setShowNotifications] = useState(false);
+  const notificationRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (notificationRef.current && !notificationRef.current.contains(event.target as Node)) {
+        setShowNotifications(false);
+      }
+    };
+
+    if (showNotifications) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showNotifications]);
+
   return (
     <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
       <div className="max-w-[1128px] mx-auto px-4">
@@ -63,13 +82,60 @@ export default function LinkedInNav() {
             </button>
 
             {/* Notifications */}
-            <button className="flex flex-col items-center justify-center px-3 py-1 hover:bg-gray-100 rounded relative min-w-[80px]">
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M22 19h-8.28a2 2 0 11-3.44 0H2v-1a4.52 4.52 0 011.17-2.83l1-1.17h15.7l1 1.17A4.42 4.42 0 0122 18zM18.21 7.44A6.27 6.27 0 0012 2a6.27 6.27 0 00-6.21 5.44L5 13h14z"></path>
-              </svg>
-              <span className="absolute top-1 right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-semibold">1</span>
-              <span className="text-xs text-gray-700 mt-0.5">Notifications</span>
-            </button>
+            <div className="relative" ref={notificationRef}>
+              <button 
+                onClick={() => setShowNotifications(!showNotifications)}
+                className={`flex flex-col items-center justify-center px-3 py-1 hover:bg-gray-100 rounded relative min-w-[80px] ${showNotifications ? 'bg-gray-100' : ''}`}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M22 19h-8.28a2 2 0 11-3.44 0H2v-1a4.52 4.52 0 011.17-2.83l1-1.17h15.7l1 1.17A4.42 4.42 0 0122 18zM18.21 7.44A6.27 6.27 0 0012 2a6.27 6.27 0 00-6.21 5.44L5 13h14z"></path>
+                </svg>
+                <span className="absolute top-1 right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center font-semibold">1</span>
+                <span className="text-xs text-gray-700 mt-0.5">Notifications</span>
+              </button>
+
+              {/* Notifications Dropdown */}
+              {showNotifications && (
+                <div className="absolute top-full right-0 mt-2 w-[400px] bg-white rounded-lg shadow-2xl border border-gray-200 overflow-hidden animate-slideDown z-50">
+                  {/* Header */}
+                  <div className="p-4 border-b border-gray-200">
+                    <h3 className="text-xl font-semibold text-gray-900">Notifications</h3>
+                  </div>
+
+                  {/* Notifications List */}
+                  <div className="max-h-[500px] overflow-y-auto">
+                    {/* Notification Item 1 */}
+                    <div className="p-4 hover:bg-gray-50 border-b border-gray-100 cursor-pointer relative">
+                      <div className="flex gap-3">
+                        <div className="w-12 h-12 rounded-full bg-linear-to-br from-blue-200 to-blue-400 flex items-center justify-center text-xl shrink-0">
+                          👨‍💻
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-sm text-gray-900 mb-1">
+                            <span className="font-semibold">Hello Visitor</span> Welcome to my Portfolio.
+                          </p>
+                          <p className="text-xs text-blue-600 mb-1">Now</p>
+                        </div>
+                        <div className="w-2 h-2 bg-blue-600 rounded-full shrink-0 mt-2"></div>
+                      </div>
+                    </div>
+
+                    
+
+                  
+
+                  
+                  </div>
+
+                  {/* Footer */}
+                  <div className="p-3 border-t border-gray-200 text-center">
+                    <button className="text-sm text-blue-600 font-semibold hover:underline">
+                      View all notifications
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
 
             <div className="border-l border-gray-300 h-10 mx-2"></div>
 
