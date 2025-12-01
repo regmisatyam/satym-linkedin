@@ -6,6 +6,7 @@ import ExperienceSection from './components/ExperienceSection';
 import EducationSection from './components/EducationSection';
 import SkillsSection from './components/SkillsSection';
 import Sidebar from './components/Sidebar';
+import BottomMessageSection from './components/BottomMessageSection';
 
 export default function Home() {
   return (
@@ -31,9 +32,12 @@ export default function Home() {
             <div className="sticky top-[68px]">
               <Sidebar />
             </div>
-        </div>
+          </div>
         </div>
       </main>
+
+      {/* Bottom Messaging Section */}
+      <BottomMessageSection />
     </div>
   );
 }
